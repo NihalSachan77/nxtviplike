@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# MajorLoginRes_pb2.py — generated for MajorLoginRes.proto
-# Descriptor built at import time (no protoc needed).
+# MajoRLoGinrEs_pb2.py — generated for MajorLoginRes.proto
+# Powered by XENON
 """Generated protocol buffer code."""
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import descriptor_pb2 as _descriptor_pb2
@@ -8,9 +8,6 @@ from google.protobuf import descriptor_pool as _descriptor_pool
 from google.protobuf import symbol_database as _symbol_database
 from google.protobuf.internal import builder as _builder
 
-# --------------------------------------------------------------------
-# (optional) runtime version check — tolerant across protobuf versions
-# --------------------------------------------------------------------
 try:
     from google.protobuf import runtime_version as _runtime_version
     _runtime_version.ValidateProtobufRuntimeVersion(
@@ -21,25 +18,22 @@ except Exception:
 
 _sym_db = _symbol_database.Default()
 
-# --------------------------------------------------------------------
-# Build FileDescriptorProto for MajorLoginRes.proto
-# --------------------------------------------------------------------
-_fdp               = _descriptor_pb2.FileDescriptorProto()
-_fdp.name          = "MajorLoginRes.proto"
-_fdp.package       = ""
-_fdp.syntax        = "proto3"
+_fdp = _descriptor_pb2.FileDescriptorProto()
+_fdp.name = "MajorLoginRes.proto"
+_fdp.package = ""
+_fdp.syntax = "proto3"
 
-_main              = _fdp.message_type.add()
-_main.name         = "MajorLoginRes"
+_main = _fdp.message_type.add()
+_main.name = "MajorLoginRes"
 
 
 def _f(msg, name, num, ftype, label=1, type_name="", json_name=""):
     """Append a FieldDescriptorProto to msg."""
     fd = msg.field.add()
-    fd.name   = name
+    fd.name = name
     fd.number = num
-    fd.label  = label          # 1 = LABEL_OPTIONAL (proto3 always optional)
-    fd.type   = ftype          # see FieldDescriptorProto.Type enum
+    fd.label = label
+    fd.type = ftype
     if type_name:
         fd.type_name = type_name
     if json_name:
@@ -47,14 +41,6 @@ def _f(msg, name, num, ftype, label=1, type_name="", json_name=""):
     return fd
 
 
-# ── Main message fields ──────────────────────────────────────────────
-# Wire-type reference:
-#   3  = TYPE_INT64
-#   5  = TYPE_INT32
-#   8  = TYPE_BOOL
-#   9  = TYPE_STRING
-#   11 = TYPE_MESSAGE
-#   12 = TYPE_BYTES
 _f(_main, "account_id",        1, 3)
 _f(_main, "lock_region",       2, 9)
 _f(_main, "noti_region",       3, 9)
@@ -79,14 +65,12 @@ _f(_main, "tp_url_2",         24, 9)
 _f(_main, "aux",              25, 11, type_name=".MajorLoginRes.AuxInfo")
 _f(_main, "auth",             27, 12)
 
-# ── Nested: BlacklistInfoRes ─────────────────────────────────────────
 _bl = _main.nested_type.add()
 _bl.name = "BlacklistInfoRes"
 _f(_bl, "ban_reason",      1, 5)
 _f(_bl, "expire_duration", 2, 3)
 _f(_bl, "ban_time",        3, 3)
 
-# ── Nested: LoginQueueInfo ───────────────────────────────────────────
 _q = _main.nested_type.add()
 _q.name = "LoginQueueInfo"
 _f(_q, "allow",           1, 8)
@@ -94,7 +78,6 @@ _f(_q, "queue_position",  2, 3)
 _f(_q, "need_wait_secs",  3, 3)
 _f(_q, "queue_is_full",   4, 8)
 
-# ── Nested: AuxInfo ──────────────────────────────────────────────────
 _a = _main.nested_type.add()
 _a.name = "AuxInfo"
 _f(_a, "region", 1, 9)
@@ -105,11 +88,8 @@ _f(_a, "f5",     5, 5)
 _f(_a, "f6",     6, 5)
 _f(_a, "f7",     7, 5)
 
-# --------------------------------------------------------------------
-# Register descriptor
-# --------------------------------------------------------------------
 _serialized = _fdp.SerializeToString()
-DESCRIPTOR  = _descriptor_pool.Default().AddSerializedFile(_serialized)
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(_serialized)
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -117,10 +97,5 @@ _builder.BuildTopDescriptorsAndMessages(
     DESCRIPTOR, "MajoRLoGinrEs_pb2", _globals
 )
 
-# --------------------------------------------------------------------
-# Debug offsets (optional, mirror of protoc output)
-# --------------------------------------------------------------------
 if not _descriptor._USE_C_DESCRIPTORS:
     DESCRIPTOR._loaded_options = None
-
-# @@protoc_insertion_point(module_scope)

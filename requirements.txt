@@ -1,4 +1,5 @@
 Flask
+gunicorn
 requests
 aiohttp
 protobuf>=4.21.0
