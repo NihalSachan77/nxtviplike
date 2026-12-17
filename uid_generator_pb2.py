@@ -1,35 +1,20 @@
-# -*- coding: utf-8 -*-
-# uid_generator_pb2.py — generated for uid_generator.proto
-# Powered by XENON
+# Protobuf Python Version: 4.25.1
 """Generated protocol buffer code."""
-from google.protobuf import descriptor_pb2 as _descriptor_pb2
+from google.protobuf import descriptor as _descriptor
 from google.protobuf import descriptor_pool as _descriptor_pool
 from google.protobuf import symbol_database as _symbol_database
 from google.protobuf.internal import builder as _builder
+# @@protoc_insertion_point(imports)
 
 _sym_db = _symbol_database.Default()
 
-_fdp = _descriptor_pb2.FileDescriptorProto()
-_fdp.name = "uid_generator.proto"
-_fdp.package = ""
-_fdp.syntax = "proto3"
 
-_msg = _fdp.message_type.add()
-_msg.name = "uid_generator"
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x13uid_generator.proto\"5\n\ruid_generator\x12\x10\n\x08krishna_\x18\x01 \x01(\x03\x12\x12\n\nteamXdarks\x18\x02 \x01(\x03\x62\x06proto3')
 
-f1 = _msg.field.add()
-f1.name = "krishna_"
-f1.number = 1
-f1.label = 1
-f1.type = 3  # TYPE_INT64
-
-f2 = _msg.field.add()
-f2.name = "teamXdarks"
-f2.number = 2
-f2.label = 1
-f2.type = 3  # TYPE_INT64
-
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(_fdp.SerializeToString())
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
-_builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, "uid_generator_pb2", _globals)
+_builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'uid_generator_pb2', _globals)
+if _descriptor._USE_C_DESCRIPTORS == False:
+  DESCRIPTOR._options = None
+  _globals['_UID_GENERATOR']._serialized_start=23
+  _globals['_UID_GENERATOR']._serialized_end=76
