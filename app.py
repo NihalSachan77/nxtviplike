@@ -16,11 +16,11 @@ app = Flask(__name__)
 
 # ✅ Valid API keys
 VALID_API_KEYS = {
-    "DAKSH"  # don't change warna api or bot dono nhi chalega 
+    "Daksh"  # don't change warna api or bot dono nhi chalega 
 }
 
 # 🔢 Like limit tracking
-daily_limit = 200
+daily_limit = 20
 used_count = 0
 
 
@@ -43,8 +43,8 @@ def load_tokens(region):
 
 def encrypt_message(plaintext):
     try:
-        key = b'Yg&tc%DEuh6%Zc^8'
-        iv = b'6oyZDr22E3ychjM%'
+        key = b'4>!?DMF*4U+:T$.4'
+        iv = b'tru1*eN!tIC.b}j~'
         cipher = AES.new(key, AES.MODE_CBC, iv)
         padded_message = pad(plaintext, AES.block_size)
         encrypted_message = cipher.encrypt(padded_message)
@@ -134,7 +134,7 @@ def make_request(encrypt, region, token):
         elif region in {"BR", "US", "SAC", "NA"}:
             url = "https://client.us.freefiremobile.com/GetPlayerPersonalShow"
         else:
-            url = "https://clientbp.ppmainecoonghj.com/GetPlayerPersonalShow"
+            url = "https://clientbp.ggpolarbear.com/GetPlayerPersonalShow"
         edata = bytes.fromhex(encrypt)
         headers = {
             "User-Agent": "Dalvik/2.1.0 (Linux; U; Android 9; ASUS_Z01QD Build/PI)",
@@ -147,18 +147,29 @@ def make_request(encrypt, region, token):
             "X-GA": "v1 1",
             "ReleaseVersion": "OB56"
         }
-        response = requests.post(url, data=edata, headers=headers, verify=False)
+        response = requests.post(url, data=edata, headers=headers, verify=False, timeout=15)
+
+        # ✅ Check HTTP status
+        if response.status_code != 200:
+            app.logger.error(f"HTTP {response.status_code}: {response.text[:200]}")
+            return None
+
         binary = response.content
+
+        # ✅ Check empty response
+        if not binary or len(binary) < 5:
+            app.logger.error(f"Empty/too short response: {binary!r}")
+            return None
+
         decoded = visit_count_pb2.Info()
         decoded.ParseFromString(binary)
         return decoded
     except DecodeError as e:
-        app.logger.error(f"DecodeError: {e}")
+        app.logger.error(f"DecodeError: {e} | Raw response: {binary[:200]!r}")
         return None
     except Exception as e:
         app.logger.error(f"Error in make_request: {e}")
         return None
-
 
 @app.route('/like', methods=['GET'])
 def handle_requests():
@@ -203,7 +214,7 @@ def handle_requests():
             elif region in {"BR", "US", "SAC", "NA"}:
                 url = "https://client.us.freefiremobile.com/LikeProfile"
             else:
-                url = "https://clientbp.ppmainecoonghj.com/LikeProfile"
+                url = "https://clientbp.ggpolarbear.com/LikeProfile"
 
             asyncio.run(send_multiple_requests(uid, region, url))
 
